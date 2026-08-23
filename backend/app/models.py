@@ -1,5 +1,6 @@
 import uuid
 from datetime import UTC, datetime
+from enum import StrEnum
 
 from pydantic import EmailStr
 from sqlalchemy import DateTime
@@ -57,6 +58,7 @@ class User(UserBase, table=True):
         sa_type=DateTime(timezone=True),  # type: ignore
     )
     items: list[Item] = Relationship(back_populates="owner", cascade_delete=True)
+    jobapplications: list[JobApplication] = Relationship(back_populates="owner", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -109,6 +111,54 @@ class ItemPublic(ItemBase):
 
 class ItemsPublic(SQLModel):
     data: list[ItemPublic]
+    count: int
+
+
+
+# The Enum for stages
+class ApplicationStage(StrEnum):
+    interviewed = "Interviewed"
+    scheduled = "Scheduled"
+    waiting = "Waiting"
+    rejected = "Rejected"
+    accepted = "Accepted"
+
+class JobApplicationBase(SQLModel):
+    company_name: str
+    salary: str | None = Field(default=None)
+    stage: ApplicationStage = Field(default=ApplicationStage.waiting)
+    description: str | None = Field(default=None)
+
+class JobApplicationCreate(JobApplicationBase):
+    pass
+
+class JobApplicationUpdate(SQLModel):
+    company_name: str | None = Field(default=None)
+    salary: str | None = Field(default=None)
+    stage: ApplicationStage | None = Field(default=None)
+    description: str | None = Field(default=None)
+
+
+# The Database Model
+class JobApplication(JobApplicationBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_at: datetime | None = Field(
+                default_factory=get_datetime_utc,
+                sa_type=DateTime(timezone=True),  # type: ignore
+    )
+    owner_id: uuid.UUID = Field(
+                foreign_key="user.id", nullable=False, ondelete="CASCADE"
+    )
+    owner: User | None = Relationship(back_populates="jobapplications")
+
+# Properties to return via API
+class JobApplicationPublic(JobApplicationBase):
+    id: uuid.UUID
+    owner_id: uuid.UUID
+    created_at: datetime | None = None
+
+class JobApplicationsPublic(SQLModel):
+    data: list[JobApplicationPublic]
     count: int
 
 

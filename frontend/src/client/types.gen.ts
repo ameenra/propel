@@ -5,6 +5,11 @@ export type ClientOptions = {
 };
 
 /**
+ * ApplicationStage
+ */
+export type ApplicationStage = 'Interviewed' | 'Scheduled' | 'Waiting' | 'Rejected' | 'Accepted';
+
+/**
  * Body_login-login_access_token
  */
 export type Body_login_login_access_token = {
@@ -106,6 +111,89 @@ export type ItemsPublic = {
      * Data
      */
     data: Array<ItemPublic>;
+    /**
+     * Count
+     */
+    count: number;
+};
+
+/**
+ * JobApplicationCreate
+ */
+export type JobApplicationCreate = {
+    /**
+     * Company Name
+     */
+    company_name: string;
+    /**
+     * Salary
+     */
+    salary?: string | null;
+    stage?: ApplicationStage;
+    /**
+     * Description
+     */
+    description?: string | null;
+};
+
+/**
+ * JobApplicationPublic
+ */
+export type JobApplicationPublic = {
+    /**
+     * Company Name
+     */
+    company_name: string;
+    /**
+     * Salary
+     */
+    salary?: string | null;
+    stage?: ApplicationStage;
+    /**
+     * Description
+     */
+    description?: string | null;
+    /**
+     * Id
+     */
+    id: string;
+    /**
+     * Owner Id
+     */
+    owner_id: string;
+    /**
+     * Created At
+     */
+    created_at?: string | null;
+};
+
+/**
+ * JobApplicationUpdate
+ */
+export type JobApplicationUpdate = {
+    /**
+     * Company Name
+     */
+    company_name?: string | null;
+    /**
+     * Salary
+     */
+    salary?: string | null;
+    stage?: ApplicationStage | null;
+    /**
+     * Description
+     */
+    description?: string | null;
+};
+
+/**
+ * JobApplicationsPublic
+ */
+export type JobApplicationsPublic = {
+    /**
+     * Data
+     */
+    data: Array<JobApplicationPublic>;
     /**
      * Count
      */
@@ -920,6 +1008,155 @@ export type itemsUpdateItemResponses = {
 };
 
 export type itemsUpdateItemResponse = itemsUpdateItemResponses[keyof itemsUpdateItemResponses];
+
+export type jobapplicationsReadJobapplicationsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * Skip
+         */
+        skip?: number;
+        /**
+         * Limit
+         */
+        limit?: number;
+    };
+    url: '/api/v1/jobapplications/';
+};
+
+export type jobapplicationsReadJobapplicationsErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type jobapplicationsReadJobapplicationsError = jobapplicationsReadJobapplicationsErrors[keyof jobapplicationsReadJobapplicationsErrors];
+
+export type jobapplicationsReadJobapplicationsResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationsPublic;
+};
+
+export type jobapplicationsReadJobapplicationsResponse = jobapplicationsReadJobapplicationsResponses[keyof jobapplicationsReadJobapplicationsResponses];
+
+export type jobapplicationsCreateJobapplicationData = {
+    body: JobApplicationCreate;
+    path?: never;
+    query?: never;
+    url: '/api/v1/jobapplications/';
+};
+
+export type jobapplicationsCreateJobapplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type jobapplicationsCreateJobapplicationError = jobapplicationsCreateJobapplicationErrors[keyof jobapplicationsCreateJobapplicationErrors];
+
+export type jobapplicationsCreateJobapplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationPublic;
+};
+
+export type jobapplicationsCreateJobapplicationResponse = jobapplicationsCreateJobapplicationResponses[keyof jobapplicationsCreateJobapplicationResponses];
+
+export type jobapplicationsDeleteJobapplicationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/jobapplications/{id}';
+};
+
+export type jobapplicationsDeleteJobapplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type jobapplicationsDeleteJobapplicationError = jobapplicationsDeleteJobapplicationErrors[keyof jobapplicationsDeleteJobapplicationErrors];
+
+export type jobapplicationsDeleteJobapplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: Message;
+};
+
+export type jobapplicationsDeleteJobapplicationResponse = jobapplicationsDeleteJobapplicationResponses[keyof jobapplicationsDeleteJobapplicationResponses];
+
+export type jobapplicationsReadJobapplicationData = {
+    body?: never;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/jobapplications/{id}';
+};
+
+export type jobapplicationsReadJobapplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type jobapplicationsReadJobapplicationError = jobapplicationsReadJobapplicationErrors[keyof jobapplicationsReadJobapplicationErrors];
+
+export type jobapplicationsReadJobapplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationPublic;
+};
+
+export type jobapplicationsReadJobapplicationResponse = jobapplicationsReadJobapplicationResponses[keyof jobapplicationsReadJobapplicationResponses];
+
+export type jobapplicationsUpdateJobapplicationData = {
+    body: JobApplicationUpdate;
+    path: {
+        /**
+         * Id
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/api/v1/jobapplications/{id}';
+};
+
+export type jobapplicationsUpdateJobapplicationErrors = {
+    /**
+     * Validation Error
+     */
+    422: HTTPValidationError;
+};
+
+export type jobapplicationsUpdateJobapplicationError = jobapplicationsUpdateJobapplicationErrors[keyof jobapplicationsUpdateJobapplicationErrors];
+
+export type jobapplicationsUpdateJobapplicationResponses = {
+    /**
+     * Successful Response
+     */
+    200: JobApplicationPublic;
+};
+
+export type jobapplicationsUpdateJobapplicationResponse = jobapplicationsUpdateJobapplicationResponses[keyof jobapplicationsUpdateJobapplicationResponses];
 
 export type privateCreateUserData = {
     body: PrivateUserCreate;

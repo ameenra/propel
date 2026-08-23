@@ -2,7 +2,7 @@
 
 import { type Client, type Options as Options2, type TDataShape, urlSearchParamsBodySerializer } from './client';
 import { client } from './client.gen';
-import type { itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
+import type { itemsCreateItemData, itemsCreateItemErrors, itemsCreateItemResponses, itemsDeleteItemData, itemsDeleteItemErrors, itemsDeleteItemResponses, itemsReadItemData, itemsReadItemErrors, itemsReadItemResponses, itemsReadItemsData, itemsReadItemsErrors, itemsReadItemsResponses, itemsUpdateItemData, itemsUpdateItemErrors, itemsUpdateItemResponses, jobapplicationsCreateJobapplicationData, jobapplicationsCreateJobapplicationErrors, jobapplicationsCreateJobapplicationResponses, jobapplicationsDeleteJobapplicationData, jobapplicationsDeleteJobapplicationErrors, jobapplicationsDeleteJobapplicationResponses, jobapplicationsReadJobapplicationData, jobapplicationsReadJobapplicationErrors, jobapplicationsReadJobapplicationResponses, jobapplicationsReadJobapplicationsData, jobapplicationsReadJobapplicationsErrors, jobapplicationsReadJobapplicationsResponses, jobapplicationsUpdateJobapplicationData, jobapplicationsUpdateJobapplicationErrors, jobapplicationsUpdateJobapplicationResponses, loginLoginAccessTokenData, loginLoginAccessTokenErrors, loginLoginAccessTokenResponses, loginRecoverPasswordData, loginRecoverPasswordErrors, loginRecoverPasswordHtmlContentData, loginRecoverPasswordHtmlContentErrors, loginRecoverPasswordHtmlContentResponses, loginRecoverPasswordResponses, loginResetPasswordData, loginResetPasswordErrors, loginResetPasswordResponses, loginTestTokenData, loginTestTokenResponses, privateCreateUserData, privateCreateUserErrors, privateCreateUserResponses, usersCreateUserData, usersCreateUserErrors, usersCreateUserResponses, usersDeleteUserData, usersDeleteUserErrors, usersDeleteUserMeData, usersDeleteUserMeResponses, usersDeleteUserResponses, usersReadUserByIdData, usersReadUserByIdErrors, usersReadUserByIdResponses, usersReadUserMeData, usersReadUserMeResponses, usersReadUsersData, usersReadUsersErrors, usersReadUsersResponses, usersRegisterUserData, usersRegisterUserErrors, usersRegisterUserResponses, usersUpdatePasswordMeData, usersUpdatePasswordMeErrors, usersUpdatePasswordMeResponses, usersUpdateUserData, usersUpdateUserErrors, usersUpdateUserMeData, usersUpdateUserMeErrors, usersUpdateUserMeResponses, usersUpdateUserResponses, utilsHealthCheckData, utilsHealthCheckResponses, utilsTestEmailData, utilsTestEmailErrors, utilsTestEmailResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -355,6 +355,84 @@ export class ItemsService {
             responseType: 'json',
             security: [{ scheme: 'bearer', type: 'http' }],
             url: '/api/v1/items/{id}',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+}
+
+export class JobapplicationsService {
+    /**
+     * Read Jobapplications
+     *
+     * Retrieve job applications.
+     */
+    public static readJobapplications<ThrowOnError extends boolean = true>(options?: Options<jobapplicationsReadJobapplicationsData, ThrowOnError>) {
+        return (options?.client ?? client).get<jobapplicationsReadJobapplicationsResponses, jobapplicationsReadJobapplicationsErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jobapplications/',
+            ...options
+        });
+    }
+    
+    /**
+     * Create Jobapplication
+     *
+     * Create new job application.
+     */
+    public static createJobapplication<ThrowOnError extends boolean = true>(options: Options<jobapplicationsCreateJobapplicationData, ThrowOnError>) {
+        return (options.client ?? client).post<jobapplicationsCreateJobapplicationResponses, jobapplicationsCreateJobapplicationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jobapplications/',
+            ...options,
+            headers: {
+                'Content-Type': 'application/json',
+                ...options.headers
+            }
+        });
+    }
+    
+    /**
+     * Delete Jobapplication
+     *
+     * Delete a job application.
+     */
+    public static deleteJobapplication<ThrowOnError extends boolean = true>(options: Options<jobapplicationsDeleteJobapplicationData, ThrowOnError>) {
+        return (options.client ?? client).delete<jobapplicationsDeleteJobapplicationResponses, jobapplicationsDeleteJobapplicationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jobapplications/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Read Jobapplication
+     */
+    public static readJobapplication<ThrowOnError extends boolean = true>(options: Options<jobapplicationsReadJobapplicationData, ThrowOnError>) {
+        return (options.client ?? client).get<jobapplicationsReadJobapplicationResponses, jobapplicationsReadJobapplicationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jobapplications/{id}',
+            ...options
+        });
+    }
+    
+    /**
+     * Update Jobapplication
+     *
+     * Update a job application.
+     */
+    public static updateJobapplication<ThrowOnError extends boolean = true>(options: Options<jobapplicationsUpdateJobapplicationData, ThrowOnError>) {
+        return (options.client ?? client).put<jobapplicationsUpdateJobapplicationResponses, jobapplicationsUpdateJobapplicationErrors, ThrowOnError>({
+            responseType: 'json',
+            security: [{ scheme: 'bearer', type: 'http' }],
+            url: '/api/v1/jobapplications/{id}',
             ...options,
             headers: {
                 'Content-Type': 'application/json',
