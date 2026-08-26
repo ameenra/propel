@@ -110,6 +110,19 @@ def test_read_jobapplications(
     assert content["count"] >= 2
 
 
+def test_read_jobapplications_as_normal_user(
+    client: TestClient, normal_user_token_headers: dict[str, str]
+) -> None:
+    response = client.get(
+        f"{settings.API_V1_STR}/jobapplications/",
+        headers=normal_user_token_headers,
+    )
+    assert response.status_code == 200
+    content = response.json()
+    assert "data" in content
+    assert "count" in content
+
+
 def test_update_jobapplication(
     client: TestClient, superuser_token_headers: dict[str, str], db: Session
 ) -> None:
@@ -137,9 +150,7 @@ def test_update_jobapplication(
 def test_update_jobapplication_stage_progression(
     client: TestClient, superuser_token_headers: dict[str, str], db: Session
 ) -> None:
-    jobapplication = create_random_jobapplication(
-        db, stage=ApplicationStage.waiting
-    )
+    jobapplication = create_random_jobapplication(db, stage=ApplicationStage.waiting)
 
     # 1. Advance to Scheduled
     r1 = client.put(

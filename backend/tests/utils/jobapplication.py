@@ -1,5 +1,6 @@
-import uuid
 import random
+import uuid
+
 from sqlmodel import Session
 
 from app.models import ApplicationStage, JobApplication, JobApplicationCreate

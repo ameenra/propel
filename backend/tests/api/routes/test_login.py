@@ -189,3 +189,91 @@ def test_login_with_argon2_password_keeps_hash(client: TestClient, db: Session) 
 
     assert user.hashed_password == original_hash
     assert user.hashed_password.startswith("$argon2")
+
+
+def test_login_inactive_user(client: TestClient, db: Session) -> None:
+    email = random_email()
+    password = random_lower_string()
+    user = User(
+        email=email, hashed_password=get_password_hash(password), is_active=False
+    )
+    db.add(user)
+    db.commit()
+
+    login_data = {"username": email, "password": password}
+    r = client.post(f"{settings.API_V1_STR}/login/access-token", data=login_data)
+    assert r.status_code == 400
+    assert r.json()["detail"] == "Inactive user"
+
+
+def test_recovery_password_sends_email(client: TestClient, db: Session) -> None:
+    email = random_email()
+    user = User(
+        email=email, hashed_password=get_password_hash("password"), is_active=True
+    )
+    db.add(user)
+    db.commit()
+
+    with (
+        patch.object(settings, "SMTP_HOST", "smtp.example.com"),
+        patch.object(settings, "EMAILS_FROM_EMAIL", "info@example.com"),
+        patch("app.api.routes.login.send_email") as mock_send,
+    ):
+        r = client.post(f"{settings.API_V1_STR}/password-recovery/{email}")
+        assert r.status_code == 200
+        assert r.json() == {
+            "message": "If that email is registered, we sent a password recovery link"
+        }
+        mock_send.assert_called_once()
+
+
+def test_reset_password_user_not_found(client: TestClient) -> None:
+    email = "nonexistent@example.com"
+    token = generate_password_reset_token(email=email)
+    data = {"new_password": "newpassword", "token": token}
+    r = client.post(f"{settings.API_V1_STR}/reset-password/", json=data)
+    assert r.status_code == 400
+    assert r.json()["detail"] == "Invalid token"
+
+
+def test_reset_password_inactive_user(client: TestClient, db: Session) -> None:
+    email = random_email()
+    user = User(
+        email=email, hashed_password=get_password_hash("password"), is_active=False
+    )
+    db.add(user)
+    db.commit()
+
+    token = generate_password_reset_token(email=email)
+    data = {"new_password": "newpassword", "token": token}
+    r = client.post(f"{settings.API_V1_STR}/reset-password/", json=data)
+    assert r.status_code == 400
+    assert r.json()["detail"] == "Inactive user"
+
+
+def test_recover_password_html_content(
+    client: TestClient, superuser_token_headers: dict[str, str], db: Session
+) -> None:
+    email = random_email()
+    user = User(
+        email=email, hashed_password=get_password_hash("password"), is_active=True
+    )
+    db.add(user)
+    db.commit()
+
+    r = client.post(
+        f"{settings.API_V1_STR}/password-recovery-html-content/{email}",
+        headers=superuser_token_headers,
+    )
+    assert r.status_code == 200
+    assert "Password" in r.text or "html" in r.text
+
+
+def test_recover_password_html_content_user_not_found(
+    client: TestClient, superuser_token_headers: dict[str, str]
+) -> None:
+    r = client.post(
+        f"{settings.API_V1_STR}/password-recovery-html-content/nonexistent@example.com",
+        headers=superuser_token_headers,
+    )
+    assert r.status_code == 404
