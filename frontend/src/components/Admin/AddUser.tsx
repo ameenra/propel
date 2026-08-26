@@ -1,33 +1,11 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { Plus } from "lucide-react"
+import { Lock, Mail, Plus, Shield, User, X } from "lucide-react"
 import { useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
 import { type UserCreate, UsersService } from "@/client"
-import { Button } from "@/components/ui/button"
-import { Checkbox } from "@/components/ui/checkbox"
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
-import { Input } from "@/components/ui/input"
-import { LoadingButton } from "@/components/ui/loading-button"
 import useCustomToast from "@/hooks/useCustomToast"
 import { handleError } from "@/utils"
 
@@ -67,14 +45,14 @@ const AddUser = () => {
       password: "",
       confirm_password: "",
       is_superuser: false,
-      is_active: false,
+      is_active: true,
     },
   })
 
   const mutation = useMutation({
     mutationFn: (data: UserCreate) => UsersService.createUser({ body: data }),
     onSuccess: () => {
-      showSuccessToast("User created successfully")
+      showSuccessToast("User account created successfully")
       form.reset()
       setIsOpen(false)
     },
@@ -89,148 +67,193 @@ const AddUser = () => {
   }
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        <Button className="my-4">
-          <Plus className="mr-2" />
-          Add User
-        </Button>
-      </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>Add User</DialogTitle>
-          <DialogDescription>
-            Fill in the form below to add a new user to the system.
-          </DialogDescription>
-        </DialogHeader>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)}>
-            <div className="grid gap-4 py-4">
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Email <span className="text-destructive">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Email"
-                        type="email"
-                        {...field}
-                        required
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+    <>
+      <button
+        type="button"
+        onClick={() => setIsOpen(true)}
+        className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#4A9413] hover:bg-[#58b017] text-[#EEFF2B] font-black text-xs uppercase tracking-wider border-2 border-[#111A11] shadow-[3px_3px_0px_0px_#111A11] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer"
+      >
+        <Plus className="w-4 h-4" />
+        <span>Add User Account</span>
+      </button>
 
-              <FormField
-                control={form.control}
-                name="full_name"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Full Name</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Full name" type="text" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Set Password <span className="text-destructive">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Password"
-                        type="password"
-                        {...field}
-                        required
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="confirm_password"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>
-                      Confirm Password{" "}
-                      <span className="text-destructive">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        placeholder="Password"
-                        type="password"
-                        {...field}
-                        required
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="is_superuser"
-                render={({ field }) => (
-                  <FormItem className="flex items-center gap-3 space-y-0">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                    <FormLabel className="font-normal">Is superuser?</FormLabel>
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="is_active"
-                render={({ field }) => (
-                  <FormItem className="flex items-center gap-3 space-y-0">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                    <FormLabel className="font-normal">Is active?</FormLabel>
-                  </FormItem>
-                )}
-              />
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111A11]/85 backdrop-blur-sm overflow-y-auto">
+          <div className="w-full max-w-lg bg-white border-2 border-[#111A11] shadow-[8px_8px_0px_0px_#111A11] p-6 sm:p-8 relative my-8 font-sans-arimo">
+            <div className="flex items-center justify-between pb-4 mb-6 border-b-2 border-[#111A11]">
+              <div>
+                <h3 className="text-xl font-black text-[#111A11] font-serif-merriweather">
+                  Provision User Account
+                </h3>
+                <p className="text-xs text-[#111A11]/70 font-semibold mt-0.5">
+                  Create a new platform user with designated permissions
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 bg-[#F9E5E5] text-[#111A11] hover:bg-[#EEFF2B] border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline" disabled={mutation.isPending}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <div>
+                <label
+                  htmlFor="add-user-email"
+                  className="block text-xs font-black uppercase tracking-wider text-[#111A11] mb-1.5"
+                >
+                  Email Address *
+                </label>
+                <div className="relative flex items-center">
+                  <Mail className="w-4 h-4 text-[#4A9413] absolute left-3.5" />
+                  <input
+                    id="add-user-email"
+                    type="email"
+                    required
+                    placeholder="user@example.com"
+                    {...form.register("email")}
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] text-sm text-[#111A11] focus:outline-none focus:bg-[#F9E5E5]/40"
+                  />
+                </div>
+                {form.formState.errors.email && (
+                  <p className="text-xs text-red-600 font-bold mt-1">
+                    {form.formState.errors.email.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="add-user-name"
+                  className="block text-xs font-black uppercase tracking-wider text-[#111A11] mb-1.5"
+                >
+                  Full Name
+                </label>
+                <div className="relative flex items-center">
+                  <User className="w-4 h-4 text-[#4A9413] absolute left-3.5" />
+                  <input
+                    id="add-user-name"
+                    type="text"
+                    placeholder="e.g. Sarah Jenkins"
+                    {...form.register("full_name")}
+                    className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] text-sm text-[#111A11] focus:outline-none focus:bg-[#F9E5E5]/40"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label
+                    htmlFor="add-user-password"
+                    className="block text-xs font-black uppercase tracking-wider text-[#111A11] mb-1.5"
+                  >
+                    Password *
+                  </label>
+                  <div className="relative flex items-center">
+                    <Lock className="w-4 h-4 text-[#4A9413] absolute left-3.5" />
+                    <input
+                      id="add-user-password"
+                      type="password"
+                      required
+                      placeholder="••••••••••••"
+                      {...form.register("password")}
+                      className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] text-sm text-[#111A11] focus:outline-none focus:bg-[#F9E5E5]/40"
+                    />
+                  </div>
+                  {form.formState.errors.password && (
+                    <p className="text-xs text-red-600 font-bold mt-1">
+                      {form.formState.errors.password.message}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="add-user-confirm-password"
+                    className="block text-xs font-black uppercase tracking-wider text-[#111A11] mb-1.5"
+                  >
+                    Confirm Password *
+                  </label>
+                  <div className="relative flex items-center">
+                    <Lock className="w-4 h-4 text-[#4A9413] absolute left-3.5" />
+                    <input
+                      id="add-user-confirm-password"
+                      type="password"
+                      required
+                      placeholder="••••••••••••"
+                      {...form.register("confirm_password")}
+                      className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] text-sm text-[#111A11] focus:outline-none focus:bg-[#F9E5E5]/40"
+                    />
+                  </div>
+                  {form.formState.errors.confirm_password && (
+                    <p className="text-xs text-red-600 font-bold mt-1">
+                      {form.formState.errors.confirm_password.message}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-4 bg-[#F9E5E5]/60 border-2 border-[#111A11] space-y-3">
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    {...form.register("is_superuser")}
+                    className="w-4 h-4 accent-[#4A9413] border-2 border-[#111A11]"
+                  />
+                  <div className="text-xs">
+                    <span className="font-black text-[#111A11] flex items-center gap-1.5">
+                      <Shield className="w-3.5 h-3.5 text-[#4A9413]" />{" "}
+                      Superuser Permissions
+                    </span>
+                    <span className="text-[#111A11]/70 block">
+                      Grants unrestricted admin console and system access
+                    </span>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    {...form.register("is_active")}
+                    className="w-4 h-4 accent-[#4A9413] border-2 border-[#111A11]"
+                  />
+                  <div className="text-xs">
+                    <span className="font-black text-[#111A11]">
+                      Active Status
+                    </span>
+                    <span className="text-[#111A11]/70 block">
+                      User can immediately log in and track pipelines
+                    </span>
+                  </div>
+                </label>
+              </div>
+
+              <div className="pt-4 flex items-center justify-end gap-3 border-t-2 border-[#111A11]/15">
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  disabled={mutation.isPending}
+                  className="px-4 py-2.5 bg-[#F9E5E5] text-[#111A11] font-bold text-xs uppercase tracking-wider border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] cursor-pointer"
+                >
                   Cancel
-                </Button>
-              </DialogClose>
-              <LoadingButton type="submit" loading={mutation.isPending}>
-                Save
-              </LoadingButton>
-            </DialogFooter>
-          </form>
-        </Form>
-      </DialogContent>
-    </Dialog>
+                </button>
+                <button
+                  type="submit"
+                  disabled={mutation.isPending}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#4A9413] hover:bg-[#58b017] text-[#EEFF2B] font-black text-xs uppercase tracking-wider border-2 border-[#111A11] shadow-[3px_3px_0px_0px_#111A11] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer disabled:opacity-50"
+                >
+                  <span>
+                    {mutation.isPending ? "Creating..." : "Save User Account"}
+                  </span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
 

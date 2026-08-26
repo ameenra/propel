@@ -197,7 +197,7 @@ function Sidebar({
           data-sidebar="sidebar"
           data-slot="sidebar"
           data-mobile="true"
-          className="bg-sidebar text-sidebar-foreground w-(--sidebar-width) p-0 [&>button]:hidden"
+          className="bg-[#111A11] text-[#F9E5E5] border-r-2 border-[#111A11] w-(--sidebar-width) p-0 [&>button]:hidden !rounded-none"
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,

@@ -1,6 +1,5 @@
-import { Briefcase, Home, Users } from "lucide-react"
+import { Kanban, ListFilter, Settings, ShieldAlert } from "lucide-react"
 
-import { SidebarAppearance } from "@/components/Common/Appearance"
 import { Logo } from "@/components/Common/Logo"
 import {
   Sidebar,
@@ -13,27 +12,34 @@ import { type Item, Main } from "./Main"
 import { User } from "./User"
 
 const baseItems: Item[] = [
-  { icon: Home, title: "Dashboard", path: "/" },
-  { icon: Briefcase, title: "Items", path: "/items" },
+  { icon: Kanban, title: "Pipeline Board", path: "/dashboard" },
+  { icon: ListFilter, title: "All Applications", path: "/items" },
+  { icon: Settings, title: "Settings", path: "/settings" },
 ]
 
 export function AppSidebar() {
   const { user: currentUser } = useAuth()
 
   const items = currentUser?.is_superuser
-    ? [...baseItems, { icon: Users, title: "Admin", path: "/admin" }]
+    ? [
+        ...baseItems.slice(0, 2),
+        { icon: ShieldAlert, title: "Admin Console", path: "/admin" },
+        baseItems[2],
+      ]
     : baseItems
 
   return (
-    <Sidebar collapsible="icon">
-      <SidebarHeader className="px-4 py-6 group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:items-center">
-        <Logo variant="responsive" />
+    <Sidebar
+      collapsible="icon"
+      className="border-r-2 border-[#111A11] bg-[#111A11] text-[#F9E5E5]"
+    >
+      <SidebarHeader className="px-4 py-4 group-data-[collapsible=icon]:!px-0 group-data-[collapsible=icon]:!py-3 group-data-[collapsible=icon]:flex group-data-[collapsible=icon]:justify-center border-b border-[#2D452D] bg-[#111A11]">
+        <Logo variant="responsive" theme="dark" />
       </SidebarHeader>
-      <SidebarContent>
+      <SidebarContent className="p-2 group-data-[collapsible=icon]:!px-1 bg-[#111A11]">
         <Main items={items} />
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarAppearance />
+      <SidebarFooter className="p-2 group-data-[collapsible=icon]:!px-1 border-t border-[#2D452D] bg-[#111A11]">
         <User user={currentUser} />
       </SidebarFooter>
     </Sidebar>

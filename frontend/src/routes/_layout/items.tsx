@@ -1,70 +1,66 @@
-import { useSuspenseQuery } from "@tanstack/react-query"
+import { useQuery } from "@tanstack/react-query"
 import { createFileRoute } from "@tanstack/react-router"
-import { Search } from "lucide-react"
-import { Suspense } from "react"
+import { ListFilter } from "lucide-react"
 
-import { ItemsService } from "@/client"
-import { DataTable } from "@/components/Common/DataTable"
-import AddItem from "@/components/Items/AddItem"
-import { columns } from "@/components/Items/columns"
-import PendingItems from "@/components/Pending/PendingItems"
-
-function getItemsQueryOptions() {
-  return {
-    queryFn: async () =>
-      (await ItemsService.readItems({ query: { skip: 0, limit: 100 } })).data,
-    queryKey: ["items"],
-  }
-}
+import { JobapplicationsService } from "@/client"
+import { AddJobApplication } from "@/components/Dashboard/AddJobApplication"
+import { JobApplicationsTable } from "@/components/Dashboard/JobApplicationsTable"
 
 export const Route = createFileRoute("/_layout/items")({
-  component: Items,
+  component: ApplicationsPage,
   head: () => ({
     meta: [
       {
-        title: "Items - FastAPI Template",
+        title: "All Applications — Propel",
       },
     ],
   }),
 })
 
-function ItemsTableContent() {
-  const { data: items } = useSuspenseQuery(getItemsQueryOptions())
+function ApplicationsPage() {
+  const { data: applicationsData, isLoading } = useQuery({
+    queryKey: ["jobapplications"],
+    queryFn: async () =>
+      (
+        await JobapplicationsService.readJobapplications({
+          query: { skip: 0, limit: 100 },
+        })
+      ).data,
+  })
 
-  if (items.data.length === 0) {
-    return (
-      <div className="flex flex-col items-center justify-center text-center py-12">
-        <div className="rounded-full bg-muted p-4 mb-4">
-          <Search className="h-8 w-8 text-muted-foreground" />
-        </div>
-        <h3 className="text-lg font-semibold">You don't have any items yet</h3>
-        <p className="text-muted-foreground">Add a new item to get started</p>
-      </div>
-    )
-  }
+  const applications = applicationsData?.data || []
 
-  return <DataTable columns={columns} data={items.data} />
-}
-
-function ItemsTable() {
   return (
-    <Suspense fallback={<PendingItems />}>
-      <ItemsTableContent />
-    </Suspense>
-  )
-}
-
-function Items() {
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b-2 border-[#111A11]/15">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Items</h1>
-          <p className="text-muted-foreground">Create and manage your items</p>
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#EEFF2B] border-2 border-[#111A11] text-[11px] font-black uppercase tracking-wider text-[#111A11] mb-1.5 shadow-[2px_2px_0px_0px_#111A11]">
+            <ListFilter className="w-3.5 h-3.5 text-[#4A9413]" />
+            <span>Applications Repository</span>
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-black text-[#111A11] font-serif-merriweather">
+            All Tracked Applications
+          </h1>
+          <p className="text-xs sm:text-sm text-[#111A11]/70 font-semibold font-sans-arimo">
+            View, search, filter, and edit all jobs across your active search
+          </p>
         </div>
-        <AddItem />
+
+        <AddJobApplication />
       </div>
-      <ItemsTable />
+
+      {/* Content */}
+      {isLoading ? (
+        <div className="py-24 text-center bg-white border-2 border-[#111A11] shadow-[8px_8px_0px_0px_#111A11]">
+          <div className="w-10 h-10 border-4 border-[#111A11] border-t-[#4A9413] rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-sm font-black uppercase tracking-wider text-[#111A11]">
+            Loading Applications...
+          </p>
+        </div>
+      ) : (
+        <JobApplicationsTable applications={applications} />
+      )}
     </div>
   )
 }

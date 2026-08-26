@@ -1,37 +1,30 @@
 "use client"
 
 import {
-  CircleCheckIcon,
-  InfoIcon,
-  Loader2Icon,
-  OctagonXIcon,
-  TriangleAlertIcon,
+  AlertCircle,
+  AlertTriangle,
+  CheckCircle2,
+  Info,
+  Loader2,
 } from "lucide-react"
-import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
   return (
     <Sonner
-      theme={theme as ToasterProps["theme"]}
+      position="top-right"
       className="toaster group"
-      icons={{
-        success: <CircleCheckIcon className="size-4" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
-        loading: <Loader2Icon className="size-4 animate-spin" />,
+      toastOptions={{
+        unstyled: true,
+        className: "flex justify-end w-full",
       }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
+      icons={{
+        success: <CheckCircle2 className="w-4 h-4 text-[#4A9413]" />,
+        info: <Info className="w-4 h-4 text-[#111A11]" />,
+        warning: <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />,
+        error: <AlertCircle className="w-4 h-4 text-[#EF4444]" />,
+        loading: <Loader2 className="w-4 h-4 animate-spin text-[#4A9413]" />,
+      }}
       {...props}
     />
   )

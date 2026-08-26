@@ -6,21 +6,12 @@ import {
   redirect,
   useNavigate,
 } from "@tanstack/react-router"
+import { ArrowRight, Lock } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
 import { LoginService } from "@/client"
 import { AuthLayout } from "@/components/Common/AuthLayout"
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form"
-import { LoadingButton } from "@/components/ui/loading-button"
-import { PasswordInput } from "@/components/ui/password-input"
 import { isLoggedIn } from "@/hooks/useAuth"
 import useCustomToast from "@/hooks/useCustomToast"
 import { handleError } from "@/utils"
@@ -51,7 +42,7 @@ export const Route = createFileRoute("/reset-password")({
   validateSearch: searchSchema,
   beforeLoad: async ({ search }) => {
     if (isLoggedIn()) {
-      throw redirect({ to: "/" })
+      throw redirect({ to: "/dashboard" })
     }
     if (!search.token) {
       throw redirect({ to: "/login" })
@@ -60,7 +51,7 @@ export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
       {
-        title: "Reset Password - FastAPI Template",
+        title: "Set New Password — Propel",
       },
     ],
   }),
@@ -85,7 +76,7 @@ function ResetPassword() {
     mutationFn: (data: { new_password: string; token: string }) =>
       LoginService.resetPassword({ body: data }),
     onSuccess: () => {
-      showSuccessToast("Password updated successfully")
+      showSuccessToast("Password updated successfully! Please log in.")
       form.reset()
       navigate({ to: "/login" })
     },
@@ -98,69 +89,92 @@ function ResetPassword() {
 
   return (
     <AuthLayout>
-      <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-6"
-        >
-          <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Reset Password</h1>
+      <div className="space-y-6 font-sans-arimo">
+        <div className="text-center space-y-1">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#EEFF2B] text-[#111A11] border border-[#111A11] text-[10px] font-black uppercase tracking-wider mb-1">
+            <span>Security Update</span>
           </div>
+          <h1 className="text-2xl sm:text-3xl font-black text-[#111A11] font-serif-merriweather">
+            Create New Password
+          </h1>
+          <p className="text-xs sm:text-sm text-[#111A11]/70 font-semibold">
+            Choose a strong password to secure your candidate pipeline
+          </p>
+        </div>
 
-          <div className="grid gap-4">
-            <FormField
-              control={form.control}
-              name="new_password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>New Password</FormLabel>
-                  <FormControl>
-                    <PasswordInput
-                      data-testid="new-password-input"
-                      placeholder="New Password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="confirm_password"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Confirm Password</FormLabel>
-                  <FormControl>
-                    <PasswordInput
-                      data-testid="confirm-password-input"
-                      placeholder="Confirm Password"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-
-            <LoadingButton
-              type="submit"
-              className="w-full"
-              loading={mutation.isPending}
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <div>
+            <label
+              htmlFor="reset-new-password"
+              className="block text-xs font-black uppercase tracking-wider text-[#111A11] mb-1.5"
             >
-              Reset Password
-            </LoadingButton>
+              New Password (Min 8 Characters)
+            </label>
+            <div className="relative flex items-center">
+              <Lock className="w-4 h-4 text-[#4A9413] absolute left-3.5" />
+              <input
+                id="reset-new-password"
+                type="password"
+                required
+                placeholder="••••••••••••"
+                {...form.register("new_password")}
+                className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] text-sm text-[#111A11] focus:outline-none focus:bg-[#F9E5E5]/40 font-sans-arimo"
+              />
+            </div>
+            {form.formState.errors.new_password && (
+              <p className="text-xs text-red-600 font-bold mt-1">
+                {form.formState.errors.new_password.message}
+              </p>
+            )}
           </div>
 
-          <div className="text-center text-sm">
-            Remember your password?{" "}
-            <RouterLink to="/login" className="underline underline-offset-4">
-              Log in
-            </RouterLink>
+          <div>
+            <label
+              htmlFor="reset-confirm-password"
+              className="block text-xs font-black uppercase tracking-wider text-[#111A11] mb-1.5"
+            >
+              Confirm New Password
+            </label>
+            <div className="relative flex items-center">
+              <Lock className="w-4 h-4 text-[#4A9413] absolute left-3.5" />
+              <input
+                id="reset-confirm-password"
+                type="password"
+                required
+                placeholder="••••••••••••"
+                {...form.register("confirm_password")}
+                className="w-full pl-10 pr-4 py-2.5 bg-white border-2 border-[#111A11] shadow-[2px_2px_0px_0px_#111A11] text-sm text-[#111A11] focus:outline-none focus:bg-[#F9E5E5]/40 font-sans-arimo"
+              />
+            </div>
+            {form.formState.errors.confirm_password && (
+              <p className="text-xs text-red-600 font-bold mt-1">
+                {form.formState.errors.confirm_password.message}
+              </p>
+            )}
           </div>
+
+          <button
+            type="submit"
+            disabled={mutation.isPending}
+            className="w-full py-3 px-4 bg-[#4A9413] hover:bg-[#58b017] text-[#EEFF2B] font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-[#111A11] shadow-[4px_4px_0px_0px_#111A11] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all cursor-pointer disabled:opacity-60 mt-2"
+          >
+            <span>
+              {mutation.isPending ? "Updating Password..." : "Reset Password"}
+            </span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </form>
-      </Form>
+
+        <div className="text-center pt-2 text-xs font-semibold text-[#111A11]/70 border-t border-[#111A11]/15">
+          Remember your password?{" "}
+          <RouterLink
+            to="/login"
+            className="text-[#4A9413] font-black underline underline-offset-4 hover:text-[#111A11]"
+          >
+            Return to login
+          </RouterLink>
+        </div>
+      </div>
     </AuthLayout>
   )
 }
