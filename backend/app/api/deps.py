@@ -1,6 +1,6 @@
+import uuid
 from collections.abc import Generator
 from typing import Annotated
-import uuid
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -45,7 +45,7 @@ def get_current_user(session: SessionDep, token: TokenDep) -> User:
             if isinstance(token_data.sub, str)
             else token_data.sub
         )
-    except (ValueError, AttributeError):
+    except ValueError, AttributeError:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Could not validate credentials",
