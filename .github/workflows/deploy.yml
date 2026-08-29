@@ -1,0 +1,86 @@
+name: Deploy to Google Cloud Run
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Required for Workload Identity Federation (OIDC) token generation
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+  GAR_REPO: ${{ vars.GAR_REPO_NAME || 'propel-repo' }}
+  SERVICE_NAME: ${{ vars.SERVICE_NAME || 'propel-backend' }}
+  WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER }}
+  WIF_SERVICE_ACCOUNT: ${{ vars.GCP_WIF_SERVICE_ACCOUNT }}
+  RUNTIME_SERVICE_ACCOUNT: ${{ vars.RUNTIME_SERVICE_ACCOUNT }}
+
+jobs:
+  deploy:
+    name: Build & Deploy to Cloud Run
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.WIF_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Configure Docker for Artifact Registry
+        run: |
+          gcloud auth configure-docker ${{ env.REGION }}-docker.pkg.dev --quiet
+
+      - name: Build Docker Image
+        run: |
+          IMAGE_TAG="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.GAR_REPO }}/${{ env.SERVICE_NAME }}:${{ github.sha }}"
+          IMAGE_LATEST="${{ env.REGION }}-docker.pkg.dev/${{ env.PROJECT_ID }}/${{ env.GAR_REPO }}/${{ env.SERVICE_NAME }}:latest"
+
+          echo "IMAGE_TAG=${IMAGE_TAG}" >> $GITHUB_ENV
+          echo "IMAGE_LATEST=${IMAGE_LATEST}" >> $GITHUB_ENV
+
+          # Build image from repository root (context: .) as backend/Dockerfile requires root files
+          docker build \
+            -t "${IMAGE_TAG}" \
+            -t "${IMAGE_LATEST}" \
+            -f backend/Dockerfile .
+
+      - name: Push Docker Image to Artifact Registry
+        run: |
+          docker push "${{ env.IMAGE_TAG }}"
+          docker push "${{ env.IMAGE_LATEST }}"
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy ${{ env.SERVICE_NAME }} \
+            --image="${{ env.IMAGE_TAG }}" \
+            --region="${{ env.REGION }}" \
+            --platform=managed \
+            --allow-unauthenticated \
+            --service-account="${{ env.RUNTIME_SERVICE_ACCOUNT }}" \
+            --port=8000 \
+            --min-instances=0 \
+            --max-instances=2 \
+            --concurrency=80 \
+            --cpu=1 \
+            --memory=512Mi \
+            --update-secrets="SECRET_KEY=SECRET_KEY:latest,FIRST_SUPERUSER_PASSWORD=FIRST_SUPERUSER_PASSWORD:latest,DATABASE_URL=DATABASE_URL:latest" \
+            --set-env-vars="PROJECT_NAME=${{ vars.PROJECT_NAME || 'Propel' }},FIRST_SUPERUSER=${{ vars.FIRST_SUPERUSER || 'admin@example.com' }},FASTAPI_ENV=production"
+
+      - name: Display Service URL
+        run: |
+          SERVICE_URL=$(gcloud run services describe ${{ env.SERVICE_NAME }} --region=${{ env.REGION }} --format="value(status.url)")
+          echo "::notice title=Deployment Success::Application deployed to ${SERVICE_URL}"
