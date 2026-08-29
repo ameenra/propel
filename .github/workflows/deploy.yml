@@ -12,13 +12,13 @@ permissions:
   id-token: write
 
 env:
-  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
-  REGION: ${{ vars.GCP_REGION || 'us-central1' }}
-  GAR_REPO: ${{ vars.GAR_REPO_NAME || 'propel-repo' }}
-  SERVICE_NAME: ${{ vars.SERVICE_NAME || 'propel-backend' }}
-  WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER }}
-  WIF_SERVICE_ACCOUNT: ${{ vars.GCP_WIF_SERVICE_ACCOUNT }}
-  RUNTIME_SERVICE_ACCOUNT: ${{ vars.RUNTIME_SERVICE_ACCOUNT }}
+  PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+  REGION: ${{ secrets.GCP_REGION || 'us-central1' }}
+  GAR_REPO: ${{ secrets.GAR_REPO_NAME || 'propel-repo' }}
+  SERVICE_NAME: ${{ secrets.SERVICE_NAME || 'propel-backend' }}
+  WIF_PROVIDER: ${{ secrets.GCP_WIF_PROVIDER }}
+  WIF_SERVICE_ACCOUNT: ${{ secrets.GCP_WIF_SERVICE_ACCOUNT }}
+  RUNTIME_SERVICE_ACCOUNT: ${{ secrets.RUNTIME_SERVICE_ACCOUNT }}
 
 jobs:
   deploy:
