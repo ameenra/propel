@@ -3,7 +3,7 @@ name: Deploy to Google Cloud Run
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 # Required for Workload Identity Federation (OIDC) token generation
