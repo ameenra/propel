@@ -29,7 +29,7 @@ const testimonials: Testimonial[] = [
     avatar:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80",
     content:
-      "The Chrome Extension alone is worth gold. One click and the entire job description plus recruiter contact is indexed into my pipeline. I secured 3 simultaneous offers from Figma, Linear, and Vercel and chose my dream team with zero anxiety.",
+      "Propel completely transformed how I run my job search. Having all my interview stages, compensation targets, and recruiter notes in one clear pipeline gave me the leverage to secure 3 simultaneous offers from Figma, Linear, and Vercel with zero anxiety.",
     offerUplift: "3 Simultaneous Offers",
     timeToOffer: "18 days sprint",
     rating: 5,
@@ -133,33 +133,6 @@ export const Testimonials: React.FC<TestimonialsProps> = () => {
               </div>
             </motion.div>
           ))}
-        </div>
-
-        {/* Trust Logos Band */}
-        <div className="mt-16 pt-12 border-t-2 border-[#111A11]/20 text-center">
-          <p className="text-xs uppercase font-black tracking-widest text-[#111A11]/60 mb-6">
-            Candidates tracking roles at visionary companies worldwide
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 text-[#111A11]/75">
-            <span className="text-lg sm:text-xl font-black tracking-wider font-sans-arimo hover:text-[#4A9413] transition-colors">
-              STRIPE
-            </span>
-            <span className="text-lg sm:text-xl font-black tracking-wider font-sans-arimo hover:text-[#4A9413] transition-colors">
-              FIGMA
-            </span>
-            <span className="text-lg sm:text-xl font-black tracking-wider font-sans-arimo hover:text-[#4A9413] transition-colors">
-              AIRBNB
-            </span>
-            <span className="text-lg sm:text-xl font-black tracking-wider font-sans-arimo hover:text-[#4A9413] transition-colors">
-              VERCEL
-            </span>
-            <span className="text-lg sm:text-xl font-black tracking-wider font-sans-arimo hover:text-[#4A9413] transition-colors">
-              NOTION
-            </span>
-            <span className="text-lg sm:text-xl font-black tracking-wider font-sans-arimo hover:text-[#4A9413] transition-colors">
-              LINEAR
-            </span>
-          </div>
         </div>
       </div>
     </section>

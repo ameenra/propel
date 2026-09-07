@@ -1,16 +1,11 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router"
 import { useState } from "react"
-import { CTASection } from "@/components/Landing/CTASection"
 import { FAQSection } from "@/components/Landing/FAQSection"
-import { FeatureShowcase } from "@/components/Landing/FeatureShowcase"
 import { InteractiveTrackerDemo } from "@/components/Landing/InteractiveTrackerDemo"
-import { KeySuccessPoints } from "@/components/Landing/KeySuccessPoints"
 import { LandingFooter } from "@/components/Landing/LandingFooter"
 import { LandingHero } from "@/components/Landing/LandingHero"
 import { LandingNavbar } from "@/components/Landing/LandingNavbar"
-import { PricingSection } from "@/components/Landing/PricingSection"
 import { SignUpModal } from "@/components/Landing/SignUpModal"
-import { SuccessCalculator } from "@/components/Landing/SuccessCalculator"
 import { Testimonials } from "@/components/Landing/Testimonials"
 import { isLoggedIn } from "@/hooks/useAuth"
 
@@ -82,26 +77,11 @@ function PublicLandingPage() {
         {/* Live Interactive Kanban Demo */}
         <InteractiveTrackerDemo onOpenSignUp={() => handleOpenSignUp()} />
 
-        {/* Key Success Points & Spreadsheet Comparison */}
-        <KeySuccessPoints onOpenSignUp={() => handleOpenSignUp()} />
-
-        {/* Feature Highlights Showcase */}
-        <FeatureShowcase onOpenSignUp={() => handleOpenSignUp()} />
-
-        {/* Interactive Career Pipeline ROI Calculator */}
-        <SuccessCalculator onOpenSignUp={() => handleOpenSignUp()} />
-
         {/* Candidate Testimonials & Social Proof */}
         <Testimonials onOpenSignUp={() => handleOpenSignUp()} />
 
-        {/* Pricing Options */}
-        <PricingSection onOpenSignUp={() => handleOpenSignUp()} />
-
         {/* Frequently Asked Questions */}
         <FAQSection />
-
-        {/* Final Conversion Call to Action */}
-        <CTASection onOpenSignUp={handleOpenSignUp} />
       </main>
 
       {/* Global Footer */}
