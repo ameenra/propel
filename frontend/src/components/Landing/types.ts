@@ -21,24 +21,6 @@ export interface JobApplication {
   notes?: string
 }
 
-export interface MetricPoint {
-  id: string
-  stat: string
-  label: string
-  description: string
-  badge?: string
-}
-
-export interface FeatureItem {
-  id: string
-  title: string
-  subtitle: string
-  description: string
-  icon: string
-  highlights: string[]
-  tag: string
-}
-
 export interface Testimonial {
   id: string
   name: string

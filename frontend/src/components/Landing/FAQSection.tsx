@@ -10,13 +10,13 @@ const faqs: FAQItem[] = [
     question:
       "How is Propel different from a standard spreadsheet or Notion table?",
     answer:
-      "Spreadsheets require manual data entry, formatting, and lack automated recruiter follow-up timers, browser auto-saving, and real-time total compensation calculators. Propel is built specifically for candidate success with 1-click ATS scraping and offer negotiation support.",
+      "Spreadsheets require manual formatting and lack real-time stage tracking, interview prep notes, and compensation comparisons. Propel is purpose-built for job seekers to streamline every stage of the hiring pipeline and maximize offer negotiation leverage.",
   },
   {
     category: "features",
-    question: "How does the Chrome Extension auto-save job descriptions?",
+    question: "How does Propel help me track and organize applications?",
     answer:
-      "When you are viewing any job listing on LinkedIn, Indeed, Greenhouse, Lever, Ashby, or Workday, the Propel extension detects the role title, company name, salary range, and job description with a single click and sends it directly to your workspace.",
+      "Propel gives you an interactive Kanban pipeline board where you can customize job statuses, track interview rounds, record compensation details, and organize key recruiter notes in one centralized workspace.",
   },
   {
     category: "general",
@@ -32,9 +32,9 @@ const faqs: FAQItem[] = [
   },
   {
     category: "pricing",
-    question: "Is the Free Forever tier really free?",
+    question: "Is Propel completely free to use?",
     answer:
-      "Yes! You can track up to 40 active applications, use the web extension, and manage your Kanban board completely free without ever entering a credit card.",
+      "Yes! Propel is 100% free with unlimited applications, full access to the interactive pipeline board, and interview tracking. No subscriptions, no hidden tiers, and no credit card required.",
   },
 ]
 
@@ -48,7 +48,7 @@ export const FAQSection: React.FC = () => {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-28 bg-[#111A11] text-[#F9E5E5] border-t-2 border-[#111A11] relative"
+      className="py-20 sm:py-28 bg-[#111A11] text-[#F9E5E5] border-b-2 border-[#EEFF2B] relative"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">

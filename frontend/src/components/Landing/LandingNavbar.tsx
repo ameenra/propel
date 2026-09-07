@@ -2,14 +2,11 @@ import { useNavigate } from "@tanstack/react-router"
 import {
   ArrowRight,
   Briefcase,
-  Layers,
+  HelpCircle,
   LayoutDashboard,
   Menu,
-  ShieldCheck,
   Sparkles,
-  TrendingUp,
   X,
-  Zap,
 } from "lucide-react"
 import { AnimatePresence, motion } from "motion/react"
 import type React from "react"
@@ -67,12 +64,9 @@ export const LandingNavbar: React.FC<NavbarProps> = ({
   }, [isOpen])
 
   const navLinks = [
-    { name: "Features", href: "#features", icon: Layers },
     { name: "Live Pipeline", href: "#demo", icon: Briefcase },
-    { name: "Why Propel", href: "#success-points", icon: TrendingUp },
-    { name: "ROI Calculator", href: "#calculator", icon: Zap },
-    { name: "Wall of Love", href: "#testimonials", icon: Sparkles },
-    { name: "Pricing", href: "#pricing", icon: ShieldCheck },
+    { name: "Testimonials", href: "#testimonials", icon: Sparkles },
+    { name: "FAQ", href: "#faq", icon: HelpCircle },
   ]
 
   const handleLinkClick = (href: string) => {

@@ -22,37 +22,6 @@ export const LandingHero: React.FC<HeroProps> = ({
     onOpenSignUp(emailInput)
   }
 
-  const keySuccessPoints = [
-    {
-      stat: "4.2x",
-      label: "Faster Interview Velocity",
-      description:
-        "Structured pipelines double response rates with automated follow-ups.",
-      badge: "Proven Stat",
-    },
-    {
-      stat: "$28,400",
-      label: "Avg. Offer Negotiation Uplift",
-      description:
-        "Side-by-side total comp breakdown gives you unbeatable leverage.",
-      badge: "Comp Matrix",
-    },
-    {
-      stat: "0",
-      label: "Lost Application Threads",
-      description:
-        "Chrome extension syncs job postings from LinkedIn & Indeed in 1 click.",
-      badge: "Auto-Sync",
-    },
-    {
-      stat: "12,400+",
-      label: "Careers Propelled",
-      description:
-        "Engineers, PMs, and designers landing roles at top tier tech companies.",
-      badge: "Community",
-    },
-  ]
-
   return (
     <section
       id="hero-section"
@@ -73,7 +42,7 @@ export const LandingHero: React.FC<HeroProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Artistic Split Hero Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
           {/* Left Column: Bold Typography & Action */}
           <div className="lg:col-span-7 flex flex-col justify-center relative z-10">
             {/* Top Announcement Tag */}
@@ -352,7 +321,7 @@ export const LandingHero: React.FC<HeroProps> = ({
                   <span className="w-5 h-5 flex items-center justify-center bg-[#4A9413] text-[#EEFF2B] text-[10px] font-bold border border-[#EEFF2B]/30">
                     ✓
                   </span>
-                  <span>Automated ATS scraping & salary benchmarking</span>
+                  <span>Smart salary benchmarking & job tracking</span>
                 </div>
                 <div className="flex items-center space-x-3 text-sm text-white/90">
                   <span className="w-5 h-5 flex items-center justify-center bg-[#4A9413] text-[#EEFF2B] text-[10px] font-bold border border-[#EEFF2B]/30">
@@ -374,49 +343,6 @@ export const LandingHero: React.FC<HeroProps> = ({
                 </button>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Key Success Points Highlight Grid */}
-        <div
-          id="success-points"
-          className="mt-16 sm:mt-24 pt-12 border-t-2 border-[#111A11]"
-        >
-          <div className="text-center max-w-3xl mx-auto mb-10">
-            <h2 className="text-xs uppercase font-extrabold tracking-widest text-[#4A9413] mb-2">
-              Measurable Candidate Outcomes
-            </h2>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#111A11] font-serif-merriweather">
-              Why serious candidates run their search on Propel
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {keySuccessPoints.map((point, index) => (
-              <motion.div
-                key={point.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="p-6 bg-white border-2 border-[#111A11] shadow-[4px_4px_0px_0px_#111A11] hover:shadow-[6px_6px_0px_0px_#4A9413] hover:-translate-y-1 transition-all group relative"
-              >
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-3xl sm:text-4xl font-black text-[#111A11] font-serif-merriweather">
-                    {point.stat}
-                  </span>
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-[#EEFF2B] text-[#111A11] border border-[#111A11]">
-                    {point.badge}
-                  </span>
-                </div>
-                <h4 className="text-base font-bold text-[#111A11] group-hover:text-[#4A9413] transition-colors mb-1.5 font-serif-merriweather">
-                  {point.label}
-                </h4>
-                <p className="text-xs sm:text-sm text-[#111A11]/70 leading-relaxed font-sans-arimo">
-                  {point.description}
-                </p>
-              </motion.div>
-            ))}
           </div>
         </div>
       </div>

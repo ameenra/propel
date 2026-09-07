@@ -32,7 +32,7 @@ export const LandingFooter: React.FC<FooterProps> = ({ onOpenSignUp }) => {
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
-                  href="#features"
+                  href="#demo"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
                   Kanban Pipeline
@@ -40,15 +40,7 @@ export const LandingFooter: React.FC<FooterProps> = ({ onOpenSignUp }) => {
               </li>
               <li>
                 <a
-                  href="#features"
-                  className="hover:text-[#EEFF2B] transition-colors"
-                >
-                  Chrome Extension
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#features"
+                  href="#demo"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
                   Offer Comparator
@@ -56,59 +48,59 @@ export const LandingFooter: React.FC<FooterProps> = ({ onOpenSignUp }) => {
               </li>
               <li>
                 <a
-                  href="#calculator"
+                  href="#demo"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  ROI Velocity Engine
+                  Stage Tracking
                 </a>
               </li>
               <li>
                 <a
-                  href="#pricing"
+                  href="#faq"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  Pricing & Free Tier
+                  100% Free Platform
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Comparisons */}
+          {/* Col 3: Features */}
           <div>
             <h4 className="text-xs font-black uppercase tracking-widest text-[#EEFF2B] mb-4">
-              Comparisons
+              Features
             </h4>
             <ul className="space-y-2.5 text-sm font-medium">
               <li>
                 <a
-                  href="#success-points"
+                  href="#demo"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  Propel vs Excel
+                  Interactive Board
                 </a>
               </li>
               <li>
                 <a
-                  href="#success-points"
+                  href="#demo"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  Propel vs Google Sheets
+                  Interview Notes
                 </a>
               </li>
               <li>
                 <a
-                  href="#success-points"
+                  href="#demo"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  Propel vs Notion
+                  Salary Benchmarking
                 </a>
               </li>
               <li>
                 <a
-                  href="#success-points"
+                  href="#faq"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  Propel vs Huntr
+                  CSV / XLSX Import
                 </a>
               </li>
             </ul>
@@ -142,7 +134,7 @@ export const LandingFooter: React.FC<FooterProps> = ({ onOpenSignUp }) => {
                   onClick={onOpenSignUp}
                   className="hover:text-[#EEFF2B] text-left cursor-pointer transition-colors"
                 >
-                  Download Web Clipper
+                  Get Started Free
                 </button>
               </li>
               <li>
@@ -150,7 +142,7 @@ export const LandingFooter: React.FC<FooterProps> = ({ onOpenSignUp }) => {
                   href="#faq"
                   className="hover:text-[#EEFF2B] transition-colors"
                 >
-                  Candidate Privacy Charter
+                  Candidate Privacy
                 </a>
               </li>
             </ul>
