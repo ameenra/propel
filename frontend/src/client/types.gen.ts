@@ -247,6 +247,23 @@ export type PrivateUserCreate = {
 };
 
 /**
+ * SignupResponse
+ *
+ * The authenticated session returned immediately after registration.
+ */
+export type SignupResponse = {
+    /**
+     * Access Token
+     */
+    access_token: string;
+    /**
+     * Token Type
+     */
+    token_type?: string;
+    user: UserPublic;
+};
+
+/**
  * Token
  */
 export type Token = {
@@ -717,7 +734,7 @@ export type usersRegisterUserResponses = {
     /**
      * Successful Response
      */
-    200: UserPublic;
+    200: SignupResponse;
 };
 
 export type usersRegisterUserResponse = usersRegisterUserResponses[keyof usersRegisterUserResponses];

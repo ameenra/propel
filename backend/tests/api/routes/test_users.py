@@ -328,8 +328,16 @@ def test_register_user(client: TestClient, db: Session) -> None:
     )
     assert r.status_code == 200
     created_user = r.json()
-    assert created_user["email"] == username
-    assert created_user["full_name"] == full_name
+    assert created_user["token_type"] == "bearer"
+    assert created_user["user"]["email"] == username
+    assert created_user["user"]["full_name"] == full_name
+
+    session_response = client.post(
+        f"{settings.API_V1_STR}/login/test-token",
+        headers={"Authorization": f"Bearer {created_user['access_token']}"},
+    )
+    assert session_response.status_code == 200
+    assert session_response.json()["email"] == username
 
     user_query = select(User).where(User.email == username)
     user_db = db.exec(user_query).first()

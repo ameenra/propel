@@ -179,6 +179,12 @@ class Token(SQLModel):
     token_type: str = "bearer"
 
 
+class SignupResponse(Token):
+    """The authenticated session returned immediately after registration."""
+
+    user: UserPublic
+
+
 # Contents of JWT token
 class TokenPayload(SQLModel):
     sub: str | None = None
