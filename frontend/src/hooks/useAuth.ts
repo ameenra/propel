@@ -28,20 +28,11 @@ const useAuth = () => {
 
   const signUpMutation = useMutation({
     mutationFn: async (data: UserRegister) => {
-      // 1. Create the user account in the backend database
-      await UsersService.registerUser({ body: data })
-
-      // 2. Automatically log in with the same credentials (zero email verification needed)
-      const loginRes = await LoginService.loginAccessToken({
-        body: {
-          username: data.email,
-          password: data.password,
-        },
-      })
-
-      // 3. Store access token for instant session access
-      localStorage.setItem("access_token", loginRes.data.access_token)
-      return loginRes.data
+      // Registration creates the account and session atomically; no email
+      // verification or separate sign-in request is required.
+      const response = await UsersService.registerUser({ body: data })
+      localStorage.setItem("access_token", response.data.access_token)
+      return response.data
     },
     onSuccess: () => {
       showSuccessToast(
