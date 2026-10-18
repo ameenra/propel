@@ -7,6 +7,7 @@ from starlette.middleware.cors import CORSMiddleware
 
 from app.api.main import api_router
 from app.core.config import settings
+from app.mcp import get_mcp_sse_app
 
 FRONTEND_DIR = Path(__file__).parent / "frontend"
 
@@ -31,6 +32,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Mount Model Context Protocol (MCP) endpoints for AI automations and Claude Desktop
+mcp_sse_app = get_mcp_sse_app()
+app.mount(f"{settings.API_V1_STR}/mcp", mcp_sse_app)
+app.mount("/mcp", mcp_sse_app)
 
 app.include_router(api_router, prefix=settings.API_V1_STR)
 app.frontend("/", directory=FRONTEND_DIR)

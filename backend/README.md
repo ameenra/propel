@@ -143,3 +143,63 @@ Once you are done, regenerate the templates used by the application:
 ```console
 $ bun run email:export
 ```
+
+---
+
+## 🤖 Model Context Protocol (MCP)
+
+Propel includes a Model Context Protocol (MCP) server that exposes endpoints and tools for AI agents and LLM clients like **Claude Desktop**, **Claude Code**, or automated webhook agents to CRUD job applications and render clean pipeline tables.
+
+### Available MCP Endpoints
+- **SSE Stream**: `/api/v1/mcp/sse` (and `/mcp/sse`)
+- **Message POST**: `/api/v1/mcp/messages/` (and `/mcp/messages/`)
+- **CLI / Stdio**: `python -m app.mcp`
+
+### Available Tools
+- **`get_applications_table`**: Returns the user's job applications formatted as an aligned Markdown table with stage icons, target compensation, role extraction, and pipeline statistics.
+- **`get_pipeline_stats`**: High-level scoreboard metrics, active pipeline counts, and interview conversion rates.
+- **`list_applications`**: List applications with filtering (`stage`, `search`, `limit`, `offset`) and format selection (`table` or `json`).
+- **`get_application`**: Retrieve full details of an application by its `id` (UUID) or `company_name`.
+- **`create_application`**: Create an application (`company_name`, `stage`, `salary`, `role`, `notes`).
+- **`update_application`**: Modify application fields (`id`, `company_name`, `stage`, `salary`, `role`, `notes`).
+- **`delete_application`**: Remove an application by `id`.
+
+### Connecting Claude Desktop
+
+#### Option 1: Local Stdio Command
+In `~/.config/Claude/claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "propel": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "/path/to/propel/backend",
+        "python",
+        "-m",
+        "app.mcp"
+      ],
+      "env": {
+        "PROPEL_USER_EMAIL": "your-email@example.com"
+      }
+    }
+  }
+}
+```
+
+#### Option 2: Remote / SSE Stream
+With the backend running at `http://localhost:8000`:
+
+```json
+{
+  "mcpServers": {
+    "propel": {
+      "url": "http://localhost:8000/api/v1/mcp/sse?token=YOUR_JWT_TOKEN"
+    }
+  }
+}
+```
+
