@@ -83,6 +83,7 @@ jobs:
             --cpu=1 \
             --memory=1Gi \
             --timeout=300s \
+            --session-affinity \
             --update-secrets="SECRET_KEY=SECRET_KEY:latest,FIRST_SUPERUSER_PASSWORD=FIRST_SUPERUSER_PASSWORD:latest,DATABASE_URL=DATABASE_URL:latest" \
             --set-env-vars="PROJECT_NAME=${PROJECT_NAME},FIRST_SUPERUSER=${FIRST_SUPERUSER},FASTAPI_ENV=production"
 
