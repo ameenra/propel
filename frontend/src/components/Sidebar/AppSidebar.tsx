@@ -13,7 +13,7 @@ import { User } from "./User"
 
 const baseItems: Item[] = [
   { icon: Kanban, title: "Pipeline Board", path: "/dashboard" },
-  { icon: ListFilter, title: "All Applications", path: "/items" },
+  { icon: ListFilter, title: "All Applications", path: "/applications" },
   { icon: Settings, title: "Settings", path: "/settings" },
 ]
 

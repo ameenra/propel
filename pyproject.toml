@@ -1,7 +1,6 @@
 [dependency-groups]
 dev = [
     "prek>=0.4.11,<1.0.0",
-    "typer>=0.20.0,<1.0.0",
     "zizmor>=1.28.0",
 ]
 
@@ -14,7 +13,6 @@ members = ["backend"]
 
 [tool.typos.files]
 extend-exclude = [
-    "img/",
     "uv.lock",
     "bun.lock",
     "backend/coverage/",

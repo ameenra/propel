@@ -6,7 +6,7 @@ import { JobapplicationsService } from "@/client"
 import { AddJobApplication } from "@/components/Dashboard/AddJobApplication"
 import { JobApplicationsTable } from "@/components/Dashboard/JobApplicationsTable"
 
-export const Route = createFileRoute("/_layout/items")({
+export const Route = createFileRoute("/_layout/applications")({
   component: ApplicationsPage,
   head: () => ({
     meta: [

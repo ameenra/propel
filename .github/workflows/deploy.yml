@@ -76,7 +76,8 @@ jobs:
             --max-instances=2 \
             --concurrency=80 \
             --cpu=1 \
-            --memory=512Mi \
+            --memory=1Gi \
+            --timeout=300s \
             --update-secrets="SECRET_KEY=SECRET_KEY:latest,FIRST_SUPERUSER_PASSWORD=FIRST_SUPERUSER_PASSWORD:latest,DATABASE_URL=DATABASE_URL:latest" \
             --set-env-vars="PROJECT_NAME=${{ vars.PROJECT_NAME || 'Propel' }},FIRST_SUPERUSER=${{ vars.FIRST_SUPERUSER || 'admin@example.com' }},FASTAPI_ENV=production"
 
