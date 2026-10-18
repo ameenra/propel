@@ -88,4 +88,3 @@ The frontend code is structured as follows:
 * `frontend/src/hooks` - Custom hooks.
 * `frontend/src/lib` - Shared frontend utilities.
 * `frontend/src/routes` - The frontend routes and pages.
-

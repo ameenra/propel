@@ -11,5 +11,5 @@ echo "[+] Running prestart checks and database migrations..."
 bash scripts/prestart.sh
 
 # 2. Launch FastAPI production server
-echo "[+] Starting FastAPI production server on port 8000..."
-exec fastapi run app/main.py --host 0.0.0.0 --port 8000 --workers 4
+echo "[+] Starting FastAPI production server on port ${PORT:-8000}..."
+exec fastapi run app/main.py --host 0.0.0.0 --port "${PORT:-8000}" --workers 4
