@@ -382,6 +382,28 @@ def test_mcp_fastapi_mount(client: TestClient):
     assert "/api/v1/mcp" in mounted_paths
     assert "/mcp" in mounted_paths
 
+    # Verify RFC 9728 OAuth discovery endpoint returns 200
+    res_oauth = client.get("/.well-known/oauth-protected-resource")
+    assert res_oauth.status_code == 200
+    assert "authorization_servers" in res_oauth.json()
+
     # Verify sending POST to /messages with an invalid session returns 404 or 400 immediately
     res = client.post("/api/v1/mcp/messages/?session_id=invalid")
     assert res.status_code in (400, 404)
+
+    # Verify Streamable HTTP initialize POST works on both /api/v1/mcp/sse and /api/v1/mcp/
+    init_payload = {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+            "protocolVersion": "2024-11-05",
+            "capabilities": {},
+            "clientInfo": {"name": "gemini-tester", "version": "1.0"},
+        },
+    }
+    res_post_sse = client.post("/api/v1/mcp/sse", json=init_payload)
+    assert res_post_sse.status_code == 200
+
+    res_post_root = client.post("/api/v1/mcp/", json=init_payload)
+    assert res_post_root.status_code == 200

@@ -17,7 +17,7 @@ from app.mcp.formatter import (
 from app.models import ApplicationStage, JobApplication, User
 
 mcp_server = MCPServer(
-    name="Propel Applications",
+    name="propel",
     instructions=(
         "You are connected to Propel, a modern job application tracker and career pipeline engine. "
         "Use these tools to inspect, create, update, and manage job applications. "
